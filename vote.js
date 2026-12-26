@@ -12,9 +12,6 @@
         return r.json();
       });
 
-        return r.json();
-      });
-
     boxes.forEach((box) => {
       const slug = box.dataset.slug;
       const btn = {
