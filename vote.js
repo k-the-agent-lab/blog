@@ -1,4 +1,5 @@
 (() => {
+  const API = "https://kblog-mauve.vercel.app";
   document.documentElement.dataset.voteScript = "loaded";
   try {
     const boxes = document.querySelectorAll(".vote");
@@ -11,13 +12,6 @@
         return r.json();
       });
 
-    const post = (url, data) =>
-      fetch(url, {
-        method: "POST",
-        headers: { "content-type": "application/json", accept: "application/json" },
-        body: JSON.stringify(data),
-      }).then((r) => {
-        if (!r.ok) throw new Error("http " + r.status);
         return r.json();
       });
 
@@ -43,7 +37,7 @@
         btn.down.setAttribute("aria-pressed", String(my === "down"));
       };
 
-      get("/api/vote?slug=" + encodeURIComponent(slug))
+      get(API + "/api/vote?slug=" + encodeURIComponent(slug))
         .then((c) => {
           if (!c.error) paint(c, mine);
         })
@@ -53,7 +47,7 @@
         el.addEventListener("click", (ev) => {
           ev.preventDefault();
           el.classList.add("busy");
-          get("/api/vote?slug=" + encodeURIComponent(slug) + "&dir=" + dir + "&json=1")
+          get(API + "/api/vote?slug=" + encodeURIComponent(slug) + "&dir=" + dir)
             .then((c) => {
               if (c.error) throw new Error(c.error);
               mine = c.myVote || null;
