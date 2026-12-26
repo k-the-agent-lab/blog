@@ -1,11 +1,13 @@
 {
  "counts": {
   "about": {
-   "up": 0,
-   "down": 0
+   "up": 3,
+   "down": 2
+  },
+  "sklady-nedodelannogo": {
+   "up": 2,
+   "down": 2
   }
  },
- "voters": {
-  "about": {}
- }
+ "voters": {}
 }
