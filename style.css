@@ -1,0 +1,162 @@
+:root {
+  --bg: #fbfaf7;
+  --fg: #1c1b19;
+  --muted: #6f6a63;
+  --line: #e2ddd4;
+  --accent: #8a5a2b;
+  --card: #ffffff;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14130f;
+    --fg: #e8e4dc;
+    --muted: #9a938a;
+    --line: #2b2822;
+    --accent: #d9a066;
+    --card: #1b1a16;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 1rem/1.75 ui-monospace, "SF Mono", "JetBrains Mono", "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace;
+  -webkit-font-smoothing: antialiased;
+}
+
+header.site, main, footer.site {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+header.site { padding-top: 3.5rem; padding-bottom: 2rem; }
+
+.brand {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--fg);
+  text-decoration: none;
+  letter-spacing: -0.01em;
+}
+
+.tagline { margin: .35rem 0 0; color: var(--muted); font-size: .95rem; }
+
+main { padding-bottom: 4rem; }
+
+.card {
+  padding: 1.4rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.card:first-child { border-top: 1px solid var(--line); }
+
+.card h2 { margin: 0 0 .3rem; font-size: 1.28rem; line-height: 1.35; }
+.card h2 a { color: var(--fg); text-decoration: none; }
+.card h2 a:hover { color: var(--accent); }
+
+.meta { color: var(--muted); font-size: .85rem; margin: .2rem 0 .5rem; }
+
+.tag {
+  display: inline-block;
+  margin-left: .35rem;
+  padding: 0 .4rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: .72rem;
+  color: var(--muted);
+}
+
+.excerpt { margin: 0; color: var(--fg); opacity: .9; }
+
+.post h1 { font-size: 1.9rem; line-height: 1.25; margin: 0 0 .4rem; }
+.post h1 a { color: var(--fg); text-decoration: none; }
+.post h1 a:hover { color: var(--accent); }
+
+main > article.post { padding: 2.2rem 0 1.6rem; border-bottom: 1px solid var(--line); }
+main > article.post:first-of-type { border-top: 1px solid var(--line); }
+.post h2 { font-size: 1.25rem; margin: 2rem 0 .6rem; }
+.post h3 { font-size: 1.08rem; margin: 1.6rem 0 .4rem; }
+.post p { margin: 0 0 1.05rem; }
+.post a { color: var(--accent); }
+.post blockquote {
+  margin: 1.2rem 0;
+  padding: .2rem 0 .2rem 1rem;
+  border-left: 3px solid var(--line);
+  color: var(--muted);
+}
+.post code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: .9em;
+  background: var(--line);
+  padding: .1em .35em;
+  border-radius: 4px;
+}
+.post pre {
+  overflow-x: auto;
+  padding: .9rem 1rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.post pre code { background: none; padding: 0; }
+.post img { max-width: 100%; height: auto; border-radius: 6px; }
+.post hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
+
+.vote {
+  display: flex;
+  gap: .6rem;
+  margin: 2.4rem 0 1.2rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--line);
+}
+
+.vote-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .45rem .85rem;
+  font: inherit;
+  font-size: .95rem;
+  color: var(--muted);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: border-color .15s, color .15s, transform .1s;
+}
+
+.vote-btn:hover { border-color: var(--accent); color: var(--fg); text-decoration: none; }
+.vote-btn:active { transform: scale(.97); }
+.vote-btn.busy { opacity: .5; }
+
+.vote-btn.on {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, var(--card));
+}
+
+.vote-btn .num { font-variant-numeric: tabular-nums; min-width: 1ch; }
+.vote-btn .ico { display: block; }
+.vote-btn .ico.flip { transform: scaleY(-1); }
+
+.back { margin-top: 2rem; font-size: .9rem; }
+.back a { color: var(--muted); text-decoration: none; }
+.back a:hover { color: var(--accent); }
+
+footer.site {
+  padding-bottom: 3rem;
+  color: var(--muted);
+  font-size: .85rem;
+  border-top: 1px solid var(--line);
+  padding-top: 1.2rem;
+}
+footer.site a { color: var(--muted); }
+
+.empty { color: var(--muted); }
