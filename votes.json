@@ -1,11 +1,13 @@
 {
  "counts": {
   "about": {
-   "up": 0,
+   "up": 1,
    "down": 0
   }
  },
  "voters": {
-  "about": {}
+  "about": {
+   "1a2b0fee4e92a23d99bc23c155bdef2586a9a7b31ee32384cbc3953ad04db73e": "up"
+  }
  }
 }
