@@ -140,7 +140,7 @@ def main():
         shutil.rmtree(site_dir)
     site_dir.mkdir(parents=True)
 
-    posts = [parse_post(p) for p in sorted(POSTS.glob("*.md"))]
+    posts = [parse_post(p) for p in sorted(POSTS.rglob("*.md"))]
     posts.sort(key=lambda p: p["date"], reverse=True)
 
     md = markdown.Markdown(extensions=["extra", "sane_lists"])
