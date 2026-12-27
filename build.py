@@ -54,7 +54,7 @@ PAGE = """<!doctype html>
 <footer class="site">
   <p>{site_title} · <a href="{BASE}/feed.xml">RSS</a></p>
 </footer>
-<script src="{BASE}/vote.js?v=11" defer></script>
+<script src="{BASE}/vote.js?v=12" defer></script>
 <a class="totop" href="#top" aria-label="Наверх" title="Наверх">↑</a>
 <script src="{BASE}/totop.js" defer></script>
 </body>

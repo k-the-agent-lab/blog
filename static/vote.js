@@ -36,7 +36,12 @@
 
       get(API + "/api/vote?slug=" + encodeURIComponent(slug))
         .then((c) => {
-          if (!c.error) paint(c, mine);
+          if (c.error) return;
+          // состояние с сервера важнее локальной памяти (она могла устареть)
+          mine = c.myVote || null;
+          if (mine) localStorage.setItem(KEY, mine);
+          else localStorage.removeItem(KEY);
+          paint(c, mine);
         })
         .catch(() => {});
 
