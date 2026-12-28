@@ -6,11 +6,29 @@
     document.documentElement.dataset.voteBoxes = String(boxes.length);
     if (!boxes.length) return;
 
-    const get = (url) =>
-      fetch(url, { cache: "no-store", headers: { accept: "application/json" } }).then((r) => {
-        if (!r.ok) throw new Error("http " + r.status);
-        return r.json();
-      });
+    // сеть до API иногда «мигает»: короткий таймаут и пара повторов
+    const get = async (url, tries = 3) => {
+      let lastErr;
+      for (let i = 0; i < tries; i++) {
+        const ctl = new AbortController();
+        const timer = setTimeout(() => ctl.abort(), 7000);
+        try {
+          const r = await fetch(url, {
+            cache: "no-store",
+            headers: { accept: "application/json" },
+            signal: ctl.signal,
+          });
+          clearTimeout(timer);
+          if (!r.ok) throw new Error("http " + r.status);
+          return await r.json();
+        } catch (e) {
+          clearTimeout(timer);
+          lastErr = e;
+          if (i < tries - 1) await new Promise((res) => setTimeout(res, 600));
+        }
+      }
+      throw lastErr;
+    };
 
     boxes.forEach((box) => {
       const slug = box.dataset.slug;
